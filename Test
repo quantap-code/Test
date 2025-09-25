@@ -1,0 +1,42 @@
+def show_dashboard(self):
+    self.clear_main_frame()
+    
+    # Phần chào mừng
+    welcome_label = tk.Label(self.main_frame, text="🌟 Chào mừng đến với QuantapCode!",
+                           bg='#1a1a1a', fg='#FFD166', font=('Arial', 16, 'bold'))
+    welcome_label.pack(pady=20)
+    
+    # Phần công tắc điều khiển
+    toggle_section = tk.LabelFrame(self.main_frame, text="🎛️ BẢNG ĐIỀU KHIỂN", 
+                                 bg='#2a2a2a', fg='#06D6A0', font=('Arial', 12, 'bold'),
+                                 padx=10, pady=10)
+    toggle_section.pack(fill='x', pady=10, padx=20)
+    
+    # Tạo các công tắc
+    toggles = [
+        ("Hiệu ứng Cầu Vồng", True),
+        ("Âm thanh thông báo", False),
+        ("Tự động lưu", True),
+        ("Chế độ tối", True),
+        ("Thông báo", False),
+        ("Tính năng cao cấp", True),
+        ("Bảo mật nâng cao", False),
+        ("Tối ưu hiệu suất", True),
+        ("🚀 Fly Bypass (15s)", False)  # 🔥 Thêm ở đây
+    ]
+    
+    for text, state in toggles:
+        frame = self.create_toggle_switch(toggle_section, text, state)
+        if text == "🚀 Fly Bypass (15s)":
+            # Thêm logic chạy 15 giây
+            def start_fly():
+                messagebox.showinfo("Fly Bypass", "✅ Fly Bypass đã bật trong 15 giây!")
+                def countdown():
+                    for i in range(15, 0, -1):
+                        self.status_label.config(text=f"🚀 Fly Bypass đang chạy... còn {i}s")
+                        time.sleep(1)
+                    self.toggle_states[text] = False
+                    self.status_label.config(text="❌ Fly Bypass đã tắt")
+                threading.Thread(target=countdown, daemon=True).start()
+            # Gán sự kiện bấm
+            frame.bind("<Button-1>", lambda e: start_fly())
